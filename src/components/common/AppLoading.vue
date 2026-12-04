@@ -56,7 +56,7 @@ if (props.addThemeToBody) {
     </div>
 
     <slot>
-      <h2 class="text-28px text-#646464 font-500">
+      <h2 class="text-#646464 text-28px font-500">
         {{ loadingTitle }}
       </h2>
     </slot>

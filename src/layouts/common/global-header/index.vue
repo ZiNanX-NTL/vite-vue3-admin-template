@@ -1,6 +1,6 @@
 <script setup>
-import { useThemeStore } from '@/store';
 import { useBasicLayout, useIsMobile } from '@/utils';
+import { useThemeStore } from '@/store';
 import { useMixMenuContext } from '../../context';
 import GlobalLogo from '../global-logo/index.vue';
 import GlobalSearch from '../global-search/index.vue';
@@ -60,16 +60,16 @@ const logoWidth = computed(() => {
         class="h-full"
         :class="{ 'px-25px': !theme.logo.isCustomizeWidth }"
         :style="{
-          width: logoWidth,
+          width: logoWidth
         }"
       />
       <div class="flex-y-center flex-1-hidden h-full">
         <MenuCollapse
           v-if="
-            mode !== 'horizontal'
-              && (showMenuCollapse || isMobile)
-              && theme.sider.showTrigger === 'headerIcon'
-              && showMenuCollapseForMenuInverted
+            mode !== 'horizontal' &&
+            (showMenuCollapse || isMobile) &&
+            theme.sider.showTrigger === 'headerIcon' &&
+            showMenuCollapseForMenuInverted
           "
         />
         <GlobalBreadcrumb

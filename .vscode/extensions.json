@@ -6,6 +6,8 @@
     "afzalsayed96.icones",
     "mikestead.dotenv",
     "simonhe.common-intellisense",
-    "steoates.autoimport"
+    "steoates.autoimport",
+    "oxc.oxc-vscode",
+    "dbaeumer.vscode-eslint"
   ]
 }

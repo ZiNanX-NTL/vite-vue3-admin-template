@@ -1,23 +1,4 @@
-import type {
-  BarSeriesOption,
-  GaugeSeriesOption,
-  LineSeriesOption,
-  MapSeriesOption,
-  PictorialBarSeriesOption,
-  PieSeriesOption,
-  RadarSeriesOption,
-  ScatterSeriesOption
-} from 'echarts/charts';
-import type {
-  DatasetComponentOption,
-  DataZoomComponentOption,
-  GridComponentOption,
-  LegendComponentOption,
-  TimelineComponentOption,
-  TitleComponentOption,
-  ToolboxComponentOption,
-  TooltipComponentOption
-} from 'echarts/components';
+import { computed, effectScope, nextTick, onScopeDispose, ref, unref, watch } from 'vue';
 import {
   BarChart,
   GaugeChart,
@@ -27,6 +8,16 @@ import {
   PieChart,
   RadarChart,
   ScatterChart
+} from 'echarts/charts';
+import type {
+  BarSeriesOption,
+  GaugeSeriesOption,
+  LineSeriesOption,
+  MapSeriesOption,
+  PictorialBarSeriesOption,
+  PieSeriesOption,
+  RadarSeriesOption,
+  ScatterSeriesOption
 } from 'echarts/charts';
 import {
   DatasetComponent,
@@ -39,12 +30,21 @@ import {
   TooltipComponent,
   TransformComponent
 } from 'echarts/components';
+import type {
+  DatasetComponentOption,
+  DataZoomComponentOption,
+  GridComponentOption,
+  LegendComponentOption,
+  TimelineComponentOption,
+  TitleComponentOption,
+  ToolboxComponentOption,
+  TooltipComponentOption
+} from 'echarts/components';
 import * as echarts from 'echarts/core';
 import { LabelLayout, UniversalTransition } from 'echarts/features';
 import { CanvasRenderer } from 'echarts/renderers';
-import { computed, effectScope, nextTick, onScopeDispose, ref, unref, watch } from 'vue';
-import { router } from '@/router';
 import { useThemeStore } from '@/store';
+import { router } from '@/router';
 import { useRender } from '../common';
 
 export type ECOption = echarts.ComposeOption<
@@ -134,8 +134,7 @@ export function useEcharts<T extends Record<string, any> = ECOption>(
     const textColor = darkMode.value ? 'rgb(224, 224, 224)' : 'rgb(31, 31, 31)';
     const maskColor = darkMode.value ? 'rgba(0, 0, 0, 0.4)' : 'rgba(255, 255, 255, 0.8)';
 
-    if (!instance)
-      return;
+    if (!instance) return;
     instance.showLoading({
       color: themeStore.colorScheme[0],
       textColor,
@@ -145,8 +144,7 @@ export function useEcharts<T extends Record<string, any> = ECOption>(
   };
 
   const hideLoading = (instance: echarts.ECharts | null) => {
-    if (!instance)
-      return;
+    if (!instance) return;
     instance.hideLoading();
   };
 
@@ -176,8 +174,7 @@ export function useEcharts<T extends Record<string, any> = ECOption>(
       instance?.value?.resize();
     },
     async destroy(instance, isForce = false) {
-      if (!instance?.value)
-        return;
+      if (!instance?.value) return;
       await onDestroy?.(instance?.value);
       if (!isKeepAlive || isForce) {
         instance?.value?.dispose();
@@ -198,14 +195,12 @@ export function useEcharts<T extends Record<string, any> = ECOption>(
 
   // 处理队列中的更新操作
   const processQueue = async () => {
-    if (!isRendered() || updateQueue.value.length === 0)
-      return;
+    if (!isRendered() || updateQueue.value.length === 0) return;
 
     while (updateQueue.value.length > 0) {
       const operation = updateQueue.value.shift();
 
-      if (!operation)
-        continue;
+      if (!operation) continue;
 
       try {
         const { callback, resolve } = operation;

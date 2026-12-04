@@ -2,8 +2,8 @@
 import { Html } from '@tresjs/cientos';
 import { geoMercator } from 'd3';
 import { gsap } from 'gsap';
-import mapTitleBg from '@/assets/images/map_title_bg.png';
 import { useThemeStore } from '@/store';
+import mapTitleBg from '@/assets/images/map_title_bg.png';
 import pointList from '../data/pointList.json';
 
 const { htmlState } = defineProps<{
@@ -68,7 +68,7 @@ watch(
             </NConfigProvider>
 -->
       <div
-        class="title-item text-16px text-#fff leading-4vh px-10px text-center rounded-0.463vh bg-[rgba(25,25,25,0.5)] h-4vh pointer-events-none"
+        class="title-item text-#fff text-16px leading-4vh px-10px text-center rounded-0.463vh bg-[rgba(25,25,25,0.5)] h-4vh pointer-events-none"
         :style="{ background: `url(${mapTitleBg}) no-repeat center/100% 100%` }"
       >
         <span>{{ item.mc }}:</span>

@@ -1,7 +1,7 @@
 <script setup>
 import { loginModuleEnum } from '@/constants';
-import { useThemeStore } from '@/store';
 import { getAppInfo, getColorPalette, mixColor } from '@/utils';
+import { useThemeStore } from '@/store';
 import { LoginBg, PwdLogin } from './components';
 
 const props = defineProps({

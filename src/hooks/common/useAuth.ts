@@ -1,5 +1,5 @@
-import { useAuthStore, useRouteStore } from '@/store';
 import { isNumber, isString } from '@/utils';
+import { useAuthStore, useRouteStore } from '@/store';
 
 export default function useAuth() {
   const authStore = useAuthStore();

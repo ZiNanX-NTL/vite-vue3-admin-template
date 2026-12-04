@@ -1,4 +1,4 @@
-import presetWind4 from '@unocss/preset-wind4';
+import { presetWind4 } from '@unocss/preset-wind4';
 import transformerDirectives from '@unocss/transformer-directives';
 import transformerVariantGroup from '@unocss/transformer-variant-group';
 import { defineConfig } from '@unocss/vite';

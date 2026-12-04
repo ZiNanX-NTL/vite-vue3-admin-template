@@ -1,6 +1,6 @@
 <script setup>
-import { useAuthStore, useThemeStore } from '@/store';
 import { useIconRender } from '@/utils';
+import { useAuthStore, useThemeStore } from '@/store';
 
 defineOptions({ name: 'UserAvatar' });
 

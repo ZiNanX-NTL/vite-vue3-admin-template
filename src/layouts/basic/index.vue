@@ -1,9 +1,9 @@
 <script setup>
 import { useFullscreen } from '@vueuse/core';
-import { useAppStore, useThemeStore } from '@/store';
 import { useBasicLayout, useIsMobile } from '@/utils';
-import { GlobalContent, GlobalHeader, GlobalSider, GlobalTab, SettingDrawer } from '../common';
+import { useAppStore, useThemeStore } from '@/store';
 import { setupMixMenuContext } from '../context';
+import { GlobalContent, GlobalHeader, GlobalSider, GlobalTab, SettingDrawer } from '../common';
 
 defineOptions({ name: 'BasicLayout' });
 
@@ -39,13 +39,11 @@ const contentStyle = computed(() => {
 });
 
 const verticalNativeScroll = computed(() => {
-  if (mode.value === 'vertical' && theme.scrollMode === 'wrapper')
-    return false;
+  if (mode.value === 'vertical' && theme.scrollMode === 'wrapper') return false;
   return true;
 });
 const horizontalNativeScroll = computed(() => {
-  if (mode.value === 'horizontal' && theme.scrollMode === 'wrapper')
-    return false;
+  if (mode.value === 'horizontal' && theme.scrollMode === 'wrapper') return false;
   return true;
 });
 

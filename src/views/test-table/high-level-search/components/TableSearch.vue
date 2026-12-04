@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { MaybeElement } from '@vueuse/core';
 import { useElementSize } from '@vueuse/core';
+import type { MaybeElement } from '@vueuse/core';
 import { genderEnum, userStatusEnum } from '@/constants';
 import { useFormRules, useNaiveForm } from '@/hooks';
 

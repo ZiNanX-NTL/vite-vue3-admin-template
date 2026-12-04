@@ -16,8 +16,7 @@ function handleEnter() {
 }
 /** 显示tooltip */
 const handleShowTooltip = useDebounceFn((e: MouseEvent) => {
-  if (!inBox)
-    return;
+  if (!inBox) return;
   showTooltip.value = true;
   xRef.value = e.clientX;
   yRef.value = e.clientY;

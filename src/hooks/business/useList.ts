@@ -1,7 +1,7 @@
-import type { PaginationProps } from 'naive-ui';
-import type { Reactive } from 'vue';
-import { cloneDeep } from 'lodash-es';
 import { reactive, ref, watch } from 'vue';
+import type { Reactive } from 'vue';
+import type { PaginationProps } from 'naive-ui';
+import { cloneDeep } from 'lodash-es';
 import { useIsMobile } from '@/utils';
 import { useBoolean, useLoading } from '../common';
 
@@ -129,8 +129,7 @@ export function useList<ListData, Fn extends ApiFn>(config: HookListConfig<ListD
 
   /** 查询数据 */
   async function handleSearch() {
-    if (isPaging)
-      updateSearchParams({ pageNum: 1 });
+    if (isPaging) updateSearchParams({ pageNum: 1 });
     setRequestParams();
     await getData();
   }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { PaginationProps } from 'naive-ui';
-import type { Slots } from 'vue';
 import { h } from 'vue';
+import type { Slots } from 'vue';
+import type { PaginationProps } from 'naive-ui';
 import ZCard from './ZCard.vue';
 
 defineOptions({
@@ -81,11 +81,7 @@ defineExpose({
         <NScrollbar id="image-scroll-container" class="h-full">
           <slot :name="name" v-bind="{ ...slotData, list: listData }" />
         </NScrollbar>
-        <NEmpty
-          v-if="!listData.length && !loading"
-          class="flex-center size-full absolute-lt"
-          description="暂无数据"
-        />
+        <NEmpty v-if="!listData.length && !loading" class="flex-center size-full absolute-lt" description="暂无数据" />
       </NSpin>
     </template>
     <template #footer="slotData">

@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { h } from 'vue';
 import type { ComponentInstance, Slots } from 'vue';
 import { NCard } from 'naive-ui';
-import { h } from 'vue';
 
 defineOptions({
   inheritAttrs: false

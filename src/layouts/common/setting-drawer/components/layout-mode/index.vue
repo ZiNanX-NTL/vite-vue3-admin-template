@@ -1,6 +1,6 @@
 <script setup>
-import { useThemeStore } from '@/store';
 import { useBasicLayout } from '@/utils';
+import { useThemeStore } from '@/store';
 import SettingMenu from '../setting-menu/index.vue';
 import { LayoutCard } from './components';
 
@@ -11,9 +11,7 @@ const { mode } = useBasicLayout();
 </script>
 
 <template>
-  <NDivider title-placement="center">
-    布局模式
-  </NDivider>
+  <NDivider title-placement="center">布局模式</NDivider>
   <NSpace justify="space-around" :wrap="true" :size="24" class="px-12px">
     <LayoutCard
       v-for="item in theme.layout.modeList"

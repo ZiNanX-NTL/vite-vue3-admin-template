@@ -1,5 +1,5 @@
-import 'uno.css';
 import 'virtual:svg-icons-register';
+import 'uno.css';
 import '../styles/css/global.css';
 // import '../styles/css/leaflet_1.9.4.css';
 import './leaflet/leaflet-groupedlayercontrol.css';

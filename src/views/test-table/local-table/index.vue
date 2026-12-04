@@ -1,9 +1,9 @@
 <script setup lang="jsx">
 import { NButton, NPopconfirm, NSpace } from 'naive-ui';
-import { fetchAllUserList } from '@/api';
 import { genderEnum, userStatusEnum } from '@/constants';
-import { useTable, useTableOperate } from '@/hooks';
 import { useIsMobile } from '@/utils';
+import { fetchAllUserList } from '@/api';
+import { useTable, useTableOperate } from '@/hooks';
 import TableActionModal from './components/TableActionModal.vue';
 
 const isMobile = useIsMobile();

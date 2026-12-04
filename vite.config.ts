@@ -1,5 +1,6 @@
 import process from 'node:process';
 import { defineConfig, loadEnv } from 'vite-plus';
+import { fmt, lint } from '@soybeanjs/oxc-config';
 import {
   getRootPath,
   getSrcPath,
@@ -19,6 +20,17 @@ export default defineConfig(configEnv => {
   const srcPath = getSrcPath();
 
   return {
+    lint,
+    fmt: {
+      ...fmt,
+      ignorePatterns: [
+        'src/plugins/leaflet/**',
+        'src/assets/js/langs/**',
+        'typings/auto-imports.d.ts',
+        'typings/components.d.ts',
+        'CHANGELOG.md'
+      ]
+    },
     base: viteEnv.VITE_BASE_URL,
     resolve: {
       alias: {

@@ -1,7 +1,7 @@
 import type { MenuOption } from 'naive-ui';
-import { useContext } from '@/hooks';
-import { useRouteStore } from '@/store';
 import { useRouterPush } from '@/utils';
+import { useRouteStore } from '@/store';
+import { useContext } from '@/hooks';
 
 export const { setupStore: setupMixMenuContext, useStore: useMixMenuContext } = useContext('mix-menu', useMixMenu);
 

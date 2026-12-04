@@ -1,9 +1,9 @@
 import type { PluginOption } from 'vite';
-import unocss from '@unocss/vite';
 import vue from '@vitejs/plugin-vue';
 import vueJsx from '@vitejs/plugin-vue-jsx';
 import progress from 'vite-plugin-progress';
 import VueDevtools from 'vite-plugin-vue-devtools';
+import unocss from '@unocss/vite';
 import autoImport from './unpluginAutoImport.ts';
 import icons from './unpluginIcons.ts';
 import components from './unpluginVueComponents.ts';

@@ -1,11 +1,11 @@
-import { useScriptTag } from '@vueuse/core';
 // import L from 'leaflet';
 import { effectScope, onScopeDispose, ref } from 'vue';
+import { useScriptTag } from '@vueuse/core';
 import { ESRI_LEAFLET_CDN, LEAFLET_CDN, LEAFLET_CSS_CDN, TIANDITU_KEY } from '@/config';
-import { router } from '@/router';
-import { useRender } from '../common';
 // 使用vite8 leaflet-marker 必须在 leaflet 之前引入，确保 L.Marker 已经定义,否则会导致打包后找不到 L
 import '@/plugins/leaflet/leaflet-marker.js';
+import { router } from '@/router';
+import { useRender } from '../common';
 import 'leaflet-easybutton';
 
 interface MapHooks {
@@ -22,22 +22,21 @@ export function useLeaflet(options: L.MapOptions = {}, hooks: MapHooks = {}) {
   function loadLeafletCss(): Promise<void> {
     return new Promise((resolve, reject) => {
       const LEAFLET_CSS_ID = 'fg-leaflet-css';
-      if (document.getElementById(LEAFLET_CSS_ID))
-        return resolve();
+      if (document.getElementById(LEAFLET_CSS_ID)) return resolve();
       const link = document.createElement('link');
       link.id = LEAFLET_CSS_ID;
       link.rel = 'stylesheet';
       link.href = LEAFLET_CSS_CDN;
 
       // 加载成功
-      link.onload = () => {
+      link.addEventListener('load', () => {
         resolve();
-      };
+      });
 
       // 加载失败
-      link.onerror = () => {
+      link.addEventListener('error', () => {
         reject(new Error('LEAFLET CSS 加载失败'));
-      };
+      });
 
       document.head.appendChild(link);
     });
@@ -62,10 +61,7 @@ export function useLeaflet(options: L.MapOptions = {}, hooks: MapHooks = {}) {
   const { instance: mapInstance, isRendered } = useRender(domRef, {
     async render() {
       loading.value = true;
-      await Promise.all([
-        loadLeafletCss(),
-        loadLeaflet(true)
-      ]);
+      await Promise.all([loadLeafletCss(), loadLeaflet(true)]);
       await loadEsriLeaflet(true);
       loading.value = false;
 
@@ -87,10 +83,13 @@ export function useLeaflet(options: L.MapOptions = {}, hooks: MapHooks = {}) {
           //   subdomains: ['0', '1', '2', '3', '4', '5', '6', '7'],
           //   zoomOffset: 1
           // }),
-          L.tileLayer(`http://t{s}.tianditu.gov.cn/img_c/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img&STYLE=default&TILEMATRIXSET=c&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${TIANDITU_KEY}`, {
-            subdomains: ['0', '1', '2', '3', '4', '5', '6', '7'],
-            zoomOffset: 1
-          }),
+          L.tileLayer(
+            `http://t{s}.tianditu.gov.cn/img_c/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img&STYLE=default&TILEMATRIXSET=c&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${TIANDITU_KEY}`,
+            {
+              subdomains: ['0', '1', '2', '3', '4', '5', '6', '7'],
+              zoomOffset: 1
+            }
+          ),
           // L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'),
           ...layers
         ],
@@ -104,15 +103,13 @@ export function useLeaflet(options: L.MapOptions = {}, hooks: MapHooks = {}) {
       instance?.value?.invalidateSize();
     },
     async destroy(instance, isForce = false) {
-      if (!instance?.value)
-        return;
+      if (!instance?.value) return;
 
       await onDestroy?.(instance?.value);
       if (!isKeepAlive || isForce) {
         instance?.value?.off();
         instance?.value?.remove();
-        if (!instance.value)
-          return;
+        if (!instance.value) return;
         instance.value = null;
       }
     }
@@ -130,14 +127,12 @@ export function useLeaflet(options: L.MapOptions = {}, hooks: MapHooks = {}) {
 
   // 处理队列中的更新操作
   const processQueue = async () => {
-    if (!isRendered() || updateQueue.value.length === 0)
-      return;
+    if (!isRendered() || updateQueue.value.length === 0) return;
 
     while (updateQueue.value.length > 0) {
       const operation = updateQueue.value.shift();
 
-      if (!operation)
-        continue;
+      if (!operation) continue;
 
       try {
         const { callback, resolve } = operation;

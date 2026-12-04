@@ -1,6 +1,6 @@
 import type { RouteComponent } from 'vue-router';
-import { BasicLayout, BlankLayout } from '@/layouts';
 import { isFunction } from '@/utils';
+import { BasicLayout, BlankLayout } from '@/layouts';
 import { views } from './autoRegister';
 
 type Lazy<T> = () => Promise<T>;

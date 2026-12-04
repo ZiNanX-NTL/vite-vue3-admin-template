@@ -1,5 +1,5 @@
+import { create } from 'axios';
 import type { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
-import axios from 'axios';
 import { handleAxiosError, handleBackendError, handleResponseError, handleServiceResult } from '../helpers';
 
 interface InstanceInterceptors {
@@ -37,7 +37,7 @@ class Request {
       successCode: 200
     }
   ) {
-    this.instance = axios.create(axiosConfig);
+    this.instance = create(axiosConfig);
     this.backendConfig = backendConfig;
 
     this.setInterceptor();

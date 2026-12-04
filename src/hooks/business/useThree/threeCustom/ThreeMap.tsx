@@ -1,15 +1,15 @@
-import type { GeoProjection } from 'd3';
-import type { ThreeBaseOptions } from '../three';
 import { useEventListener } from '@vueuse/core';
 import { geoMercator } from 'd3';
+import type { GeoProjection } from 'd3';
 import { gsap } from 'gsap';
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
+import { getColorPalettes, instantiatedComponent } from '@/utils';
 import mapTitleBg from '@/assets/images/map_title_bg.png';
 import HLJZone from '@/assets/json/_HLJZone.json';
-import { getColorPalettes, instantiatedComponent } from '@/utils';
 import { LightSweepMaterial } from '../shaders/lightSweep';
 import { ThreeBase } from '../three';
+import type { ThreeBaseOptions } from '../three';
 
 interface ThreeMapOptions extends ThreeBaseOptions {
   /** 地图数据 */
@@ -64,7 +64,7 @@ export class ThreeMap extends ThreeBase {
       [100, 100, -100]
     ];
     LIGHT_LIST.forEach(([x, y, z]) => {
-      const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 6);
+      const directionalLight = new THREE.DirectionalLight(0xffffff, 6);
       directionalLight.position.set(x, y, z);
       this.scene?.add(directionalLight);
     });
@@ -158,17 +158,12 @@ export class ThreeMap extends ThreeBase {
         return () => {
           return (
             <div
-              class="asdfasd text-16px text-#fff leading-4vh px-10px text-center rounded-0.463vh bg-[rgba(25,25,25,0.5)] h-4vh pointer-events-none"
+              class="asdfasd text-#fff text-16px leading-4vh px-10px text-center rounded-0.463vh bg-[rgba(25,25,25,0.5)] h-4vh pointer-events-none"
               style={{ background: `url(${img}) no-repeat`, backgroundSize: '100% 100%' }}
             >
-              <span>
-                {mc}
-                :
-                {' '}
-              </span>
+              <span>{mc}: </span>
               <span class="text-20px" style={`color: ${this.colorArr[4]}`}>
-                {area}
-                {' '}
+                {area}{' '}
               </span>
               <span>万亩</span>
             </div>
@@ -237,8 +232,7 @@ export class ThreeMap extends ThreeBase {
       const elapsedTime = clock.getElapsedTime() / 3;
       const stage = (elapsedTime / T) % 2;
 
-      if (stage < 1)
-        ground.material.uniforms.innerRadius.value = 1.5 * Math.abs(Math.sin(elapsedTime));
+      if (stage < 1) ground.material.uniforms.innerRadius.value = 1.5 * Math.abs(Math.sin(elapsedTime));
       else ground.material.uniforms.innerRadius.value = 0;
       ground.material.uniforms.ringWidth.value = ringWidth;
     });
@@ -255,7 +249,7 @@ export class ThreeMap extends ThreeBase {
       () => {
         return () => {
           return (
-            <div class="text-16px text-#fff px-10px py-5px rounded-5px bg-[rgba(25,25,25,0.5)] block pointer-events-none absolute">
+            <div class="text-#fff text-16px px-10px py-5px rounded-5px bg-[rgba(25,25,25,0.5)] block pointer-events-none absolute">
               {{ name }}
             </div>
           );

@@ -1,12 +1,12 @@
 <script setup lang="tsx">
-import type { ThreeEvent } from '@tresjs/core';
 import { useThrottleFn } from '@vueuse/core';
+import type { ThreeEvent } from '@tresjs/core';
 import { geoMercator } from 'd3';
 import { gsap } from 'gsap';
 import * as THREE from 'three';
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from 'three-mesh-bvh';
-import { useThemeStore } from '@/store';
 import { instantiatedComponent, loadGeojson } from '@/utils';
+import { useThemeStore } from '@/store';
 
 interface Parent {
   adcode: number;
@@ -76,8 +76,7 @@ function makeAreaPrimary() {
       const shape = new THREE.Shape();
       coordinate.forEach((item, idx) => {
         const [x, y] = projection(item) as [number, number];
-        if (idx === 0)
-          shape.moveTo(x, -y);
+        if (idx === 0) shape.moveTo(x, -y);
         else shape.lineTo(x, -y);
       });
       areaList.push({ type: 'shape', shape, properties: elem.properties });
@@ -91,10 +90,8 @@ function makeAreaPrimary() {
       areaList.push({ type: 'Line', points: new Float32Array(points), properties: elem.properties });
     }
     coordinates.forEach(coordinate => {
-      if (type === 'MultiPolygon')
-        coordinate.forEach(item => handlePolygon(item));
-      if (type === 'Polygon')
-        handlePolygon(coordinate as unknown as [number, number][]);
+      if (type === 'MultiPolygon') coordinate.forEach(item => handlePolygon(item));
+      if (type === 'Polygon') handlePolygon(coordinate as unknown as [number, number][]);
     });
   });
 }
@@ -107,7 +104,7 @@ const TooltipComponent = defineComponent({
   name: 'TooltipComponent',
   setup() {
     return () => (
-      <div class="text-16px text-#fff px-10px py-5px rounded-5px bg-[rgba(25,25,25,0.5)] block invisible pointer-events-none transition-all absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+10px)]">
+      <div class="text-#fff text-16px px-10px py-5px rounded-5px bg-[rgba(25,25,25,0.5)] block invisible pointer-events-none transition-all absolute z-10 -translate-x-1/2 -translate-y-[calc(100%+10px)]">
         {name.value}
       </div>
     );
@@ -121,7 +118,7 @@ function pEnter(intersection: ThreeEvent<MouseEvent>) {
   intersection.stopPropagation();
   const object = intersection.object as any;
   if (object) {
-    object.material[0].color.set(0xFF0000);
+    object.material[0].color.set(0xff0000);
     // 添加地块动效
     gsap.to(object.position, {
       z: 1,
@@ -199,7 +196,7 @@ const pMove = useThrottleFn(pointerMove, 10, true);
         :position-z="extrudeSettings.depth + 0.01"
       >
         <TresBufferGeometry :position="[item.points, 3]" />
-        <TresLineBasicMaterial :color="0xFFFFFF" :linewidth="1" />
+        <TresLineBasicMaterial :color="0xffffff" :linewidth="1" />
       </TresLineLoop>
     </template>
   </TresGroup>

@@ -1,12 +1,12 @@
 <script setup lang="jsx">
-import { Button as DvButton } from '@kjgl77/datav-vue3';
 // import L from 'leaflet';
 import { darkTheme } from 'naive-ui';
+import { Button as DvButton } from '@kjgl77/datav-vue3';
+import { TIANDITU_KEY } from '@/config';
+import { instantiatedComponent } from '@/utils';
+import { useLeaflet } from '@/hooks';
 import soyPoint from '@/assets/images/soy_point.png';
 import pointList from '@/assets/json/pointList.json';
-import { TIANDITU_KEY } from '@/config';
-import { useLeaflet } from '@/hooks';
-import { instantiatedComponent } from '@/utils';
 
 // 定义提示内容组件
 const TooltipContent = defineComponent(
@@ -35,7 +35,6 @@ const TooltipContent = defineComponent(
   {
     name: 'TooltipContent',
     props: {
-
       item: {
         type: Object,
         default: () => ({})
@@ -135,9 +134,7 @@ const { domRef, loading } = useLeaflet(
 <template>
   <div class="leaflet-map w-full overflow-hidden !p-0">
     <NSpin :show="loading" :delay="1000" class="size-full" content-class="size-full relative">
-      <template #description>
-        加载地图资源中...
-      </template>
+      <template #description>加载地图资源中...</template>
       <div ref="domRef" class="size-full overflow-hidden" />
     </NSpin>
   </div>

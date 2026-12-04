@@ -82,9 +82,7 @@ watch([modelValue, () => options], () => updateOptions());
 <template>
   <NFlex align="center">
     <label v-if="label" :class="labelClass">{{ label }}：</label>
-    <NTag v-if="multiple" :checked="isAll" checkable @click="handleCheck">
-      全部
-    </NTag>
+    <NTag v-if="multiple" :checked="isAll" checkable @click="handleCheck">全部</NTag>
     <NTag
       v-for="item in tagOptions"
       :key="item[valueField]"

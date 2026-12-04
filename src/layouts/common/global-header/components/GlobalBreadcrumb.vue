@@ -1,7 +1,7 @@
 <script setup>
-import { transformRouteNameToRoutePath } from '@/router';
-import { useRouteStore, useThemeStore } from '@/store';
 import { getBreadcrumbByRouteKey, useRouterPush } from '@/utils';
+import { useRouteStore, useThemeStore } from '@/store';
+import { transformRouteNameToRoutePath } from '@/router';
 
 defineOptions({ name: 'GlobalBreadcrumb' });
 

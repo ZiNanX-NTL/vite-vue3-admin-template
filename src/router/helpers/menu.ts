@@ -1,5 +1,5 @@
-import { useRememberStore } from '@/store';
 import { useIconRender } from '@/utils';
+import { useRememberStore } from '@/store';
 
 /**
  * 将权限路由转换成菜单
@@ -31,8 +31,7 @@ export function transformAuthRouteToMenu(routes: AuthRoute.Route[]): App.GlobalM
       children: menuChildren
     });
 
-    if (!meta.hide && !hideOfSimple)
-      globalMenu.push(menuItem);
+    if (!meta.hide && !hideOfSimple) globalMenu.push(menuItem);
   });
 
   return globalMenu;

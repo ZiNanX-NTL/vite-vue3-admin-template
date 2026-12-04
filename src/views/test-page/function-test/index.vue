@@ -300,7 +300,7 @@ onMounted(() => {});
           <NGradientText
             :gradient="{
               from: '#19c6fe',
-              to: '#fff',
+              to: '#fff'
             }"
             class="text-30px font-600"
           >
@@ -309,7 +309,7 @@ onMounted(() => {});
           <NGradientText
             :gradient="{
               from: '#19c6fe',
-              to: '#fff',
+              to: '#fff'
             }"
             class="text-20px font-600"
           >
@@ -358,9 +358,7 @@ onMounted(() => {});
         <div ref="domRef" class="h-360px overflow-hidden" />
       </NCard>
 
-      <NButton @click="add">
-        +
-      </NButton>
+      <NButton @click="add">+</NButton>
     </NCard>
   </div>
 </template>

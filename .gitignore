@@ -26,3 +26,6 @@ typings/components.d.ts
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
+
+# Local verification artifacts
+.tmp/

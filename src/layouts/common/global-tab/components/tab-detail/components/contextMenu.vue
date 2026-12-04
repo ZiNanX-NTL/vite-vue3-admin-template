@@ -1,6 +1,6 @@
 <script setup>
-import { useTabStore } from '@/store';
 import { useIconRender } from '@/utils';
+import { useTabStore } from '@/store';
 
 defineOptions({ name: 'ContextMenu' });
 

@@ -18,6 +18,7 @@ export function fetchUserList(params: any) {
     }
   );
 }
+
 /**
  * 获取所有用户列表数据
  */

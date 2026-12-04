@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { FormInst } from 'naive-ui';
 import type { ComponentInstance } from 'vue';
-import { omit } from 'lodash-es';
 import { NForm, NFormItemGi, NGridItem, NInput, NInputNumber, NSelect } from 'naive-ui';
+import type { FormInst } from 'naive-ui';
+import { omit } from 'lodash-es';
 
 const {
   formItems,
@@ -41,8 +41,7 @@ function getComponent(item: any) {
 
 const rootProps = ['label', 'field', 'type', 'hidden', 'span', 'showFeedback'];
 function getProps(item: any) {
-  if (item.props)
-    return item.props;
+  if (item.props) return item.props;
   return omit(item, rootProps);
 }
 
@@ -71,11 +70,7 @@ defineExpose({} as ComponentInstance<typeof NForm>);
       >
         <template #default="slotData">
           <slot :name="item.field" v-bind="slotData || {}">
-            <component
-              :is="getComponent(item)"
-              v-bind="getProps(item)"
-              v-model:value="modelValue[item.field]"
-            />
+            <component :is="getComponent(item)" v-bind="getProps(item)" v-model:value="modelValue[item.field]" />
           </slot>
         </template>
       </component>

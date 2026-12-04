@@ -1,6 +1,6 @@
 import type { NavigationGuardNext, RouteLocationNormalized } from 'vue-router';
-import { useRouteStore } from '@/store';
 import { localStg } from '@/utils';
+import { useRouteStore } from '@/store';
 
 /** 动态路由 */
 export async function createDynamicRouteGuard(

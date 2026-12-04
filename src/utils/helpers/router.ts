@@ -1,7 +1,7 @@
-import type { RouteLocationRaw } from 'vue-router';
 import { useRouter } from 'vue-router';
-import { router as globalRouter } from '@/router';
+import type { RouteLocationRaw } from 'vue-router';
 import { useTabStore } from '@/store';
+import { router as globalRouter } from '@/router';
 
 /**
  * 路由跳转
@@ -31,15 +31,13 @@ export function useRouterPush(inSetup = true) {
 
   /** 返回上一级路由 */
   function routerBack(removeTab = false) {
-    if (removeTab)
-      removeTabOnly(route.value.fullPath);
+    if (removeTab) removeTabOnly(route.value.fullPath);
     router.go(-1);
   }
 
   /** 替换路由 */
   function routerReplace(to: RouteLocationRaw, removeTab = true) {
-    if (removeTab)
-      removeTabOnly(route.value.fullPath);
+    if (removeTab) removeTabOnly(route.value.fullPath);
     router.replace(to);
   }
 

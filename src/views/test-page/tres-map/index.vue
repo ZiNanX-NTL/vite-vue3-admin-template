@@ -4,10 +4,10 @@ import { CameraControls, Stars, useProgress } from '@tresjs/cientos';
 import { TresCanvas, useRenderLoop } from '@tresjs/core';
 import * as EssentialsPlugin from '@tweakpane/plugin-essentials';
 import { Pane } from 'tweakpane';
-import { useThemeStore } from '@/store';
 import { setLightness } from '@/utils';
-import DigitalGround1 from './components/DigitalGround1.vue';
+import { useThemeStore } from '@/store';
 import DigitalGround from './components/DigitalGround.vue';
+import DigitalGround1 from './components/DigitalGround1.vue';
 import HeiLongJiangMapMesh from './components/HeiLongJiangMapMesh.vue';
 import MapTabs from './components/MapTabs.vue';
 
@@ -39,7 +39,7 @@ const digitalState = reactive({
   size: 100
 });
 
-const reflectorState = reactive({
+const _reflectorState = reactive({
   reflectivity: 0.1,
   showGridHelper: false,
   size: [100, 100],
@@ -118,9 +118,7 @@ onMounted(() => {
           v-show="!hasFinishLoading"
           class="text-white font-mono bg-gray-600 flex h-full w-full items-center left-0 top-0 justify-center absolute z-20"
         >
-          <div class="w-200px">
-            Loading... {{ progress }} %
-          </div>
+          <div class="w-200px">Loading... {{ progress }} %</div>
         </div>
       </Transition>
 

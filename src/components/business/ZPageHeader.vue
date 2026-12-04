@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { NPageHeader } from 'naive-ui';
 import { h } from 'vue';
+import { NPageHeader } from 'naive-ui';
 
 defineOptions({
   inheritAttrs: false

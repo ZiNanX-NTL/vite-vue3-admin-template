@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { MenuOption } from 'naive-ui';
-import { getActiveKeyPathsOfMenus } from '@/router';
-import { useAppStore, useRouteStore, useThemeStore } from '@/store';
 import { useBasicLayout, useIsMobile } from '@/utils';
+import { useAppStore, useRouteStore, useThemeStore } from '@/store';
+import { getActiveKeyPathsOfMenus } from '@/router';
 import { useMenu, useMixMenuContext } from '../../context';
 import GlobalLogo from '../global-logo/index.vue';
 
@@ -50,18 +50,14 @@ const showTitle = computed(() => !app.siderCollapse);
 /** 折叠后的宽度 */
 const collapsedWidth = computed(() => {
   const width = isMobile.value || theme.sider.showTrigger === 'bar' ? 0 : theme.sider.collapsedWidth;
-  if (!(theme.layout.isMenuSeparation && theme.layout.isMenuInverted))
-    return width;
-  if (childLevelMenus.value.length)
-    return width;
+  if (!(theme.layout.isMenuSeparation && theme.layout.isMenuInverted)) return width;
+  if (childLevelMenus.value.length) return width;
   return 0;
 });
 /** sider的宽度 */
 const siderWidth = computed(() => {
-  if (!(theme.layout.isMenuSeparation && theme.layout.isMenuInverted))
-    return theme.sider.width;
-  if (childLevelMenus.value.length)
-    return theme.sider.width;
+  if (!(theme.layout.isMenuSeparation && theme.layout.isMenuInverted)) return theme.sider.width;
+  if (childLevelMenus.value.length) return theme.sider.width;
   return 0;
 });
 /** logo的宽度 */
@@ -93,7 +89,7 @@ watch(
       class="transition-base overflow-hidden"
       :style="{
         width: logoWidth,
-        height: `${theme.header.height}px`,
+        height: `${theme.header.height}px`
       }"
     />
     <NLayoutSider

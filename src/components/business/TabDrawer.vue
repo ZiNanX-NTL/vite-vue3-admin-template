@@ -76,14 +76,10 @@ const positionConfig = {
 
 // 选择模式样式
 const selectModeClasses = computed(() => {
-  if (!selectMode)
-    return '';
-  if (isVisible.value)
-    return ' !bg-primary_3 !text-#fff translate-x-0';
-  if (position === 'left')
-    return '-translate-x-10px';
-  if (position === 'right')
-    return 'translate-x-10px';
+  if (!selectMode) return '';
+  if (isVisible.value) return ' !bg-primary_3 !text-#fff translate-x-0';
+  if (position === 'left') return '-translate-x-10px';
+  if (position === 'right') return 'translate-x-10px';
   return '';
 });
 
@@ -137,8 +133,7 @@ watch(
 );
 
 function handleToggleVisible(contentVisible: boolean = isVisible.value as boolean) {
-  if (loading)
-    return;
+  if (loading) return;
   isVisible.value = !contentVisible;
 }
 

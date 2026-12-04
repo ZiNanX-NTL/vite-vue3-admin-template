@@ -2,21 +2,12 @@
   "css.customData": [".vscode/unocss.json"],
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "never"
+    "source.fixAll.oxc": "explicit"
   },
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
+  "eslint.validate": ["vue"],
   "eslint.useFlatConfig": true,
-  "editor.formatOnSave": false,
-  "eslint.validate": ["html", "css", "scss", "json", "jsonc", "javascript", "javascriptreact", "typescript", "typescriptreact", "vue"],
-  "prettier.enable": false,
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "unocss.root": ["./"],
-  "vue.server.hybridMode": true,
-  "gutterpreview.paths": {
-    "@": "/src",
-    "~@": "/src"
-  },
-  "path-intellisense.mappings": {
-    "@": "${workspaceFolder}/src",
-    "~@": "${workspaceFolder}/src"
-  }
+  "oxc.fmt.configPath": "./vite.config.ts",
+  "unocss.root": ["./"]
 }

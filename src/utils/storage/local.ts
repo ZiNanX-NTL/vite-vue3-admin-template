@@ -24,7 +24,7 @@ function createLocalStorage<T extends Local = Local>(isEncryption = false) {
   function set<K extends keyof T>(key: K, value: T[K], expire: number | null = DEFAULT_CACHE_TIME) {
     const storageData: StorageData<T[K]> = {
       value,
-      expire: expire !== null ? new Date().getTime() + expire * 1000 : null
+      expire: expire !== null ? Date.now() + expire * 1000 : null
     };
     let json;
     if (isEncryption) {

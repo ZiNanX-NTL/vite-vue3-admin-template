@@ -1,5 +1,5 @@
-import type { AnyColor, Colord, HsvColor } from 'colord';
 import { colord, extend } from 'colord';
+import type { AnyColor, Colord, HsvColor } from 'colord';
 import mixPlugin from 'colord/plugins/mix';
 
 extend([mixPlugin]);
