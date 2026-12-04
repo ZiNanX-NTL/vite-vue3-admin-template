@@ -1,5 +1,5 @@
 import process from 'node:process';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv } from 'vite-plus';
 import {
   getRootPath,
   getSrcPath,
