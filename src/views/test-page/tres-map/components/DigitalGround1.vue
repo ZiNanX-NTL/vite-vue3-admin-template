@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { useRenderLoop, useTexture } from '@tresjs/core';
+import { useLoop } from '@tresjs/core';
+import { TextureLoader } from 'three';
 import texture from '@/assets/images/texture.jpg';
 
 const props = withDefaults(
@@ -15,7 +16,7 @@ const props = withDefaults(
   }
 );
 
-const pTexture = await useTexture([texture]);
+const pTexture = await new TextureLoader().loadAsync(texture);
 
 const tsmConfig = {
   uniforms: {
@@ -64,8 +65,8 @@ watch(
 );
 
 const T = Math.PI / 2;
-const { onLoop } = useRenderLoop();
-onLoop(({ elapsed }) => {
+const { onBeforeRender } = useLoop();
+onBeforeRender(({ elapsed }) => {
   const elapsedTime = elapsed / props.speed;
   const stage = (elapsedTime / T) % 2;
   if (stage < 1) tsmConfig.uniforms.innerRadius.value = 1.5 * Math.abs(Math.sin(elapsedTime));

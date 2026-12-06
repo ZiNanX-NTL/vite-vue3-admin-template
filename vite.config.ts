@@ -1,31 +1,23 @@
 import process from 'node:process';
 import { defineConfig, loadEnv } from 'vite-plus';
 import { fmt, lint } from '@soybeanjs/oxc-config';
-import {
-  getRootPath,
-  getSrcPath,
-  setupVitePlugins,
-  viteBuild,
-  viteCss,
-  viteDefine,
-  viteOptimizeDeps,
-  viteServer
-} from './build/index.ts';
+import { setupVitePlugins, viteBuild, viteCss, viteDefine, viteOptimizeDeps, viteServer } from './build/index.ts';
 
 // https://vitejs.dev/config/
 export default defineConfig(configEnv => {
   const viteEnv = loadEnv(configEnv.mode, process.cwd()) as unknown as ImportMetaEnv;
 
-  const rootPath = getRootPath();
-  const srcPath = getSrcPath();
-
   return {
-    lint,
+    lint: {
+      ...lint,
+      ignorePatterns: ['src/plugins/leaflet/**', 'src/assets/js/langs/**']
+    },
     fmt: {
       ...fmt,
       ignorePatterns: [
         'src/plugins/leaflet/**',
         'src/assets/js/langs/**',
+        'src/hooks/business/useLeaflet.ts',
         'typings/auto-imports.d.ts',
         'typings/components.d.ts',
         'CHANGELOG.md'
@@ -33,10 +25,7 @@ export default defineConfig(configEnv => {
     },
     base: viteEnv.VITE_BASE_URL,
     resolve: {
-      alias: {
-        '~': rootPath,
-        '@': srcPath
-      }
+      tsconfigPaths: true
     },
     define: viteDefine,
     plugins: setupVitePlugins(viteEnv),

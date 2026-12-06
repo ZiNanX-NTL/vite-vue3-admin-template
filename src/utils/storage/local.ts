@@ -35,7 +35,10 @@ function createLocalStorage<T extends Local = Local>(isEncryption = false) {
     window.localStorage.setItem(key as string, json);
   }
 
-  function get<K extends keyof T>(key: K, hasExpire = true) {
+  function get<K extends keyof T>(key: K, hasExpire?: true): T[K] | null;
+  function get<K extends keyof T>(key: K, hasExpire: false): StorageData<T[K]> | null;
+  function get<K extends keyof T>(key: K, hasExpire: boolean): T[K] | StorageData<T[K]> | null;
+  function get<K extends keyof T>(key: K, hasExpire = true): T[K] | StorageData<T[K]> | null {
     const json = window.localStorage.getItem(key as string);
     if (json) {
       let storageData: StorageData<T[K]> | null = null;
@@ -56,7 +59,7 @@ function createLocalStorage<T extends Local = Local>(isEncryption = false) {
             return value as T[K];
           }
         } else {
-          return storageData as any;
+          return storageData;
         }
       }
       remove(key);

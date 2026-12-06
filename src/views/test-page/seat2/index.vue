@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ScrollBar } from '@leafer-in/scroll';
 import { App, Box, Group, Image, LeaferEvent, MoveEvent, PointerEvent, ZoomEvent } from 'leafer-ui';
-import type { Text } from 'leafer-ui';
+import type { IBoxInputData, ITextInputData } from 'leafer-ui';
 import '@leafer-in/editor';
 import '@leafer-in/view';
 import '@leafer-in/viewport';
@@ -156,8 +156,8 @@ function init() {
 
   /** 创建标尺刻度项 */
   function createScale(
-    boxOptions?: ConstructorParameters<typeof Box>[0],
-    textOptions?: ConstructorParameters<typeof Text>[0],
+    boxOptions?: IBoxInputData,
+    textOptions?: ITextInputData,
     fillCallback: () => string | undefined = () => undefined
   ) {
     const ruler = new Box({
@@ -184,7 +184,7 @@ function init() {
     return ruler;
   }
   /** 创建标尺背景 */
-  function createRulerBg(boxOptions?: ConstructorParameters<typeof Box>[0]) {
+  function createRulerBg(boxOptions?: IBoxInputData) {
     const rulerBg = new Box({
       x: 0,
       y: 0,

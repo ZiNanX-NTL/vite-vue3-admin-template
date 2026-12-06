@@ -209,7 +209,9 @@ function hasComponent(item: AuthRoute.Route) {
  *
  * @param item - 权限路由
  */
-function isAutoComponent(item: AuthRoute.Route) {
+function isAutoComponent(
+  item: AuthRoute.Route
+): item is AuthRoute.Route & { component: Extract<AuthRoute.RouteComponentType, string> } {
   return isString(item.component);
 }
 

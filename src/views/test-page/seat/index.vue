@@ -1,5 +1,5 @@
 <script setup>
-import { fabric } from 'fabric';
+import * as fabric from 'fabric';
 import freeSeat from '@/assets/images/seat_free_2x.png';
 import selectedSeat from '@/assets/images/seat_selected_2x.png';
 
@@ -63,16 +63,7 @@ async function init() {
 
   // 异步加载图片
   function asyncLoadImg(imgURL) {
-    return new Promise((resolve, reject) => {
-      fabric.util.loadImage(imgURL, img => {
-        if (img) {
-          resolve(img);
-        } else {
-          const errorMsg = '图片加载出错啦~';
-          reject(errorMsg);
-        }
-      });
-    });
+    return fabric.util.loadImage(imgURL);
   }
 
   const img = await asyncLoadImg(freeSeat);
@@ -184,10 +175,7 @@ async function init() {
     // 参数1：将画布的所放点设置成鼠标当前位置
     // 参数2：传入缩放值
     canvas.zoomToPoint(
-      {
-        x: opt.e.offsetX, // 鼠标x轴坐标
-        y: opt.e.offsetY // 鼠标y轴坐标
-      },
+      new fabric.Point(opt.e.offsetX, opt.e.offsetY),
       zoom // 最后要缩放的值
     );
   });

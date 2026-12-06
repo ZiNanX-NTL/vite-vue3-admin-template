@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useRenderLoop, useTexture } from '@tresjs/core';
+import { useLoop } from '@tresjs/core';
 import * as THREE from 'three';
 
 const props = withDefaults(
@@ -15,12 +15,15 @@ const props = withDefaults(
   }
 );
 
-const pTexture = await useTexture([
-  new URL('@/assets/images/floor/digitalGround1.png', import.meta.url).href,
-  new URL('@/assets/images/floor/digitalGround2.png', import.meta.url).href,
-  new URL('@/assets/images/floor/digitalGround3.png', import.meta.url).href,
-  new URL('@/assets/images/floor/digitalGround4.png', import.meta.url).href
-]);
+const textureLoader = new THREE.TextureLoader();
+const pTexture = await Promise.all(
+  [
+    new URL('@/assets/images/floor/digitalGround1.png', import.meta.url).href,
+    new URL('@/assets/images/floor/digitalGround2.png', import.meta.url).href,
+    new URL('@/assets/images/floor/digitalGround3.png', import.meta.url).href,
+    new URL('@/assets/images/floor/digitalGround4.png', import.meta.url).href
+  ].map(url => textureLoader.loadAsync(url))
+);
 for (let i = 0; i < pTexture.length; i += 1) {
   pTexture[i].colorSpace = THREE.LinearSRGBColorSpace;
   pTexture[i].wrapS = THREE.RepeatWrapping;
@@ -117,8 +120,8 @@ watch(
   }
 );
 
-const { onLoop } = useRenderLoop();
-onLoop(({ elapsed }) => {
+const { onBeforeRender } = useLoop();
+onBeforeRender(({ elapsed }) => {
   tsmConfig.uniforms.time.value = (elapsed / 10) * props.speed;
 });
 </script>

@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 
+declare module 'virtual:svg-icons-register' {}
+
 interface ImportMetaEnv {
   /** 项目基本地址 */
   readonly VITE_BASE_URL: string;

@@ -1,6 +1,5 @@
 <script lang="ts" setup>
-import { useTexture } from '@tresjs/core';
-import { GridHelper, Mesh, PlaneGeometry, RepeatWrapping } from 'three';
+import { GridHelper, Mesh, PlaneGeometry, RepeatWrapping, TextureLoader } from 'three';
 import type * as THREE from 'three';
 import { Reflector } from '../plugins/Reflector';
 import { ReflectorDudvMaterial } from '../plugins/ReflectorDudvMaterial';
@@ -32,7 +31,7 @@ defineExpose({
 const gridHelp = new GridHelper(props.size[0] - 0.5, props.size[1]);
 gridHelp.visible = props.showGridHelper;
 
-const { map } = await useTexture({ map: props.mapUrl });
+const map = await new TextureLoader().loadAsync(props.mapUrl);
 map.wrapS = RepeatWrapping;
 map.wrapT = RepeatWrapping;
 map.repeat.set(6, 3);

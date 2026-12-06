@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CameraControls, Stars, useProgress } from '@tresjs/cientos';
 // import { dateZhCN, zhCN } from 'naive-ui';
-import { TresCanvas, useRenderLoop } from '@tresjs/core';
+import { TresCanvas } from '@tresjs/core';
 import * as EssentialsPlugin from '@tweakpane/plugin-essentials';
 import { Pane } from 'tweakpane';
 import { setLightness } from '@/utils';
@@ -13,7 +13,7 @@ import MapTabs from './components/MapTabs.vue';
 
 const theme = useThemeStore();
 const { hasFinishLoading, progress } = await useProgress();
-const { onBeforeLoop, onAfterLoop } = useRenderLoop();
+let fpsGraph: { begin: () => void; end: () => void } | undefined;
 
 const state = reactive({
   clearColor: '#000'
@@ -71,17 +71,11 @@ function createPane() {
     container: document.getElementById('pane-container') as HTMLElement
   });
   pane.registerPlugin(EssentialsPlugin);
-  const fpsGraph = pane.addBlade({
+  fpsGraph = pane.addBlade({
     view: 'fpsgraph',
     label: '渲染帧率',
     rows: 2
-  }) as any;
-  onBeforeLoop(() => {
-    fpsGraph.begin();
-  });
-  onAfterLoop(() => {
-    fpsGraph.end();
-  });
+  }) as unknown as NonNullable<typeof fpsGraph>;
 
   const ground = pane.addFolder({
     title: '场地参数',
@@ -122,7 +116,7 @@ onMounted(() => {
         </div>
       </Transition>
 
-      <TresCanvas v-bind="state">
+      <TresCanvas v-bind="state" @before-loop="fpsGraph?.begin()" @render="fpsGraph?.end()">
         <!-- 相机 -->
         <TresPerspectiveCamera :position="[0, 0, 150]" :fov="45" :near="0.1" :far="5000" :look-at="[0, 0, 0]" />
         <CameraControls v-bind="controlsState" />

@@ -2,8 +2,8 @@
 
 创建日期：2026-12-04
 
-当前项目：`E:\demo\vite-vue3-admin-template`
-参考项目：`E:\demo\soybean-admin`
+当前项目：`E:\project\vite-vue3-admin-template`
+参考项目：`E:\project\soybean-admin`
 
 ## 执行约定
 
@@ -33,10 +33,10 @@
 | 编号 | 升级项                         | 建议优先级 | 状态   | 前置说明                 |
 | ---- | ------------------------------ | ---------- | ------ | ------------------------ |
 | 01   | 接入 Vite+ lint / fmt          | 高         | 已完成 | 构建遗留问题见执行记录   |
-| 02   | 建立 Vue / TypeScript 类型检查 | 高         | 待选择 | 可独立开始；可与 05 配合 |
+| 02   | 建立 Vue / TypeScript 类型检查 | 高         | 已完成 | 验证结果见执行记录       |
 | 03   | 接入 Vite+ staged / Git hooks  | 高         | 待选择 | 建议在 01 后完善检查命令 |
 | 04   | 统一依赖版本与可复现安装       | 高         | 待选择 | 可独立开始               |
-| 05   | 统一路径别名与配置组织         | 中         | 待选择 | 建议结合 02 的 TS 配置   |
+| 05   | 统一路径别名与配置组织         | 中         | 已完成 | 验证结果见执行记录       |
 | 06   | 审核旧插件及开发 / 构建兼容性  | 中         | 待选择 | 可独立开始               |
 | 07   | 完善环境模式和构建诊断开关     | 中         | 待选择 | 可独立开始               |
 | 08   | 建立 CI 质量检查               | 中         | 待选择 | 建议在 01、02、04 后落实 |
@@ -189,7 +189,7 @@
 ### 01 / 接入 Vite+ lint / fmt
 
 - 状态：已接入；构建兼容性遗留问题未处理。
-- 用户要求：尽量参考 `E:\demo\soybean-admin`，减少项目自定义。
+- 用户要求：尽量参考 `E:\project\soybean-admin`，减少项目自定义。
 - 更新日期：2026-12-04。
 - 参考：Soybean 的 `vite.config.ts`、`eslint.config.mjs`、`package.json`。
 
@@ -199,7 +199,7 @@
 
 - 使用相同的 `@soybeanjs/oxc-config@0.2.7` 和 `@soybeanjs/eslint-config-vue@0.1.1`，移除 Antfu。
 - 直接沿用共享 lint 规则与 fmt 导入排序，已删除自定义排序函数、console 规则、额外多词组件名规则。之前记录中的排序算法和 console 覆盖已撤销。
-- lint 仅增加本项目生成文件与第三方代码的忽略范围；fmt 沿用共享配置及项目忽略范围，仅对有初始化顺序要求的 `useLeaflet.ts` 禁用导入重排。
+- lint 直接沿用 Soybean 共享配置；fmt 沿用共享配置及项目忽略范围，将有初始化顺序要求的 `useLeaflet.ts` 加入格式忽略，保留原始导入顺序。
 - ESLint 额外保留 UnoCSS 检查、primitive 组件名称例外，以及经验证避免 Vue 排版往复改写所需的格式兼容配置。
 - `lint` 和 `fmt` 命令与 Soybean 一致；保留 `lint:check`、`fmt:check` 等便利命令。
 - TypeScript 维持兼容 Vue ESLint parser 的 6.0.3。本项未接入类型检查或 Git hooks。
@@ -213,3 +213,58 @@
 - 先前生产构建报告 Fabric / TresJS 缺失导出；本次未迁移这些业务 API，不声称构建通过。
 - VS Code 实际保存尚未手动验证。
 - 类型检查、hooks、依赖可复现安装和 CI 仍属于后续升级项。
+
+### 02 / 建立 Vue / TypeScript 类型检查
+
+- 状态：已完成类型检查接入、诊断修复和生产构建验证；页面交互仍需人工回归。
+- 更新日期：2026-12-06。
+- 参考：`E:\project\soybean-admin` 的 `tsconfig.json`、`package.json` 和声明文件。
+- 用户要求：尽量与 Soybean 一致；`include` 在其原有写法上追加 JS 支持，保留现有声明目录，不增加多套配置。
+
+最终配置：
+
+- 将 `jsconfig.json` 迁移为唯一的 `tsconfig.json`；保留 `@` / `~` 路径配置。
+- `include` 为 `["./**/*.ts", "./**/*.tsx", "./**/*.vue", "./**/*.js", "./**/*.jsx"]`，覆盖根目录 `typings`、构建配置和 mock。
+- 沿用 Soybean 的 `types`、`strict`、`noUnusedLocals: false` 和 `skipLibCheck`；额外开启 `allowJs`、关闭 `checkJs`，保留 `allowImportingTsExtensions`，显式设置 `noEmit`。
+- 增加与 Soybean 一致的 `typecheck: vue-tsc --noEmit --skipLibCheck`，采用相同的 `vue-tsc@3.3.14`。保留标准 `typescript@6.0.3`，未替换为 native bridge。
+- 补齐 Node、Three.js、D3、Lodash、qs、crypto-js 类型依赖；Three.js 类型与当前 `0.187` 版本对齐。
+- 为缺少发布声明的 `unocss-preset-unit-to-vw` 增加精确参数声明；SVG 插件的 `client.d.ts` 未通过包的 exports 暴露，直接声明实际使用的 `virtual:svg-icons-register` 副作用模块。
+- 按用户要求保留 `typings/components.d.ts` 和 `typings/auto-imports.d.ts` 的 Git 忽略。两份文件仍由原插件生成，并被 lint / fmt 忽略，不引入新的生成脚本。首次检出时先运行 `pnpm dev` 并访问应用，或运行 `pnpm build`，生成声明后再执行类型检查。
+- 修正菜单子节点递归类型、路由组件类型收窄、缓存读取返回类型和 Leafer 参数类型。
+- 处理阻断验收的现有 TresJS / Fabric API 差异：使用 `useLoop` 和当前指针事件类型、显式异步加载纹理、将帧率统计绑定到 Canvas 事件；更新 Fabric 导入、图片加载及缩放点写法。未调整相关依赖版本。
+- 按用户最终确认，lint 沿用 Soybean 共享配置，仅增加 `src/plugins/leaflet/**` 和 `src/assets/js/langs/**` 两项第三方代码忽略；不重复添加生成声明文件，`useLeaflet.ts` 继续参与 lint。
+- fmt 沿用 Soybean 共享配置加直接忽略列表，不合并额外数组、不使用 fmt overrides；将 `useLeaflet.ts` 加入格式忽略以保留插件初始化顺序，该文件仍参与 lint 和类型检查。
+- README 增加类型检查命令、JS 混用说明和生成声明的维护方式。
+
+验证与限制：
+
+- `pnpm run typecheck` 通过，覆盖 Vue 模板及 TS；TS 错误、Vue 模板错误、TS 错误使用 JS 导出的临时探针均产生预期诊断，普通 JS 隐式参数未开启严格检查。探针已删除。
+- `pnpm run lint:check` 通过，0 errors，保留原有 5 条 Vue 警告；第三方 Leaflet 源码和语言包由 Oxlint 的两项忽略排除。
+- `pnpm run fmt:check` 通过。
+- `pnpm run build` 通过，先前 Fabric / TresJS 缺失导出的构建阻断已修复。
+- 保留依赖安装报告的 `mkdist@1.6.0` 对旧版 `vue-tsc` 的 peer 范围警告；该依赖来自现有工具链，当前 typecheck / lint / build 未受影响，不通过 override 隐藏警告。
+- 未进行删除 node_modules 后的全新安装；首次检出时需先通过上述开发或构建流程生成声明。冻结安装和锁文件入库仍属于第 04 项。
+- 未进行浏览器交互回归，尤其是 TresJS 地图动画、悬停效果和 Fabric / Leafer 选座页面，不把构建成功视作视觉验证。
+
+### 05 / 统一路径别名与配置组织
+
+- 状态：已完成。
+- 更新日期：2026-12-06。
+- 参考：`E:\project\soybean-admin` 的 `vite.config.ts`、`tsconfig.json`。
+- 按用户要求做小范围调整，沿用现有目录组织，不增加依赖或额外配置文件。
+
+实际改动：
+
+- 将 Vite 中手写的 `resolve.alias` 替换为与 Soybean 一致的 `resolve.tsconfigPaths: true`，统一读取 `tsconfig.json` 的 `@/*`、`~/*`。
+- 删除 `vite.config.ts` 中不再使用的 `getRootPath`、`getSrcPath` 导入和变量。
+- 保留 `build/utils` 的路径工具：两个图标插件仍使用 `getSrcPath`，其内部仍依赖 `getRootPath`。不调整 `build/config`、`build/plugins` 的现有拆分。
+- 不修改业务导入写法、SCSS 全局注入、环境变量或第 01 / 02 项配置。
+
+验证：
+
+- `pnpm run typecheck` 通过。
+- `pnpm run build` 通过，现有 Vue、JS 导入和 SCSS 全局样式正常构建。
+- `pnpm run lint:check` 通过，保留原有 5 条 Vue 警告；`pnpm run fmt:check` 通过。
+- Vite 开发模式中间件验证通过：`@/config/index.ts`、`~/package.json`、`@/plugins/leaflet/leaflet-marker.js` 均解析到预期文件。
+- 开发模式下 `App.vue`、其 SCSS 样式、`useLeaflet.ts` 转换成功；SVG 注册模块和本地 `logo` 图标模块解析、加载成功。
+- 临时验证脚本在检查后删除；未进行编辑器跳转或浏览器页面交互的人工验证。

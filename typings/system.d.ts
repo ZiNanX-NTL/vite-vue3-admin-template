@@ -98,7 +98,7 @@ declare namespace App {
   }
 
   /** 菜单项配置 */
-  type GlobalMenuOption = import('naive-ui').MenuOption & {
+  type GlobalMenuOption = Omit<import('naive-ui').MenuOption, 'children'> & {
     key: string;
     label: string;
     routeName: string;

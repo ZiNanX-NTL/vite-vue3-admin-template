@@ -1,6 +1,6 @@
 <script setup lang="tsx">
 import { useThrottleFn } from '@vueuse/core';
-import type { ThreeEvent } from '@tresjs/core';
+import type { TresPointerEvent } from '@tresjs/core';
 import { geoMercator } from 'd3';
 import { gsap } from 'gsap';
 import * as THREE from 'three';
@@ -114,7 +114,7 @@ const tooltip = instantiatedComponent(TooltipComponent).el as HTMLElement;
 document.body.appendChild(tooltip);
 
 const lineLoopRefs = shallowRef<AreaListType>();
-function pEnter(intersection: ThreeEvent<MouseEvent>) {
+function pEnter(intersection: TresPointerEvent) {
   intersection.stopPropagation();
   const object = intersection.object as any;
   if (object) {
@@ -138,10 +138,10 @@ function pEnter(intersection: ThreeEvent<MouseEvent>) {
   name.value = object.name;
   tooltip.style.visibility = 'visible';
 }
-function pLeave(intersection: ThreeEvent<MouseEvent>) {
-  intersection.eventObject.material[0].color.set(colorScheme[0]);
-  const object = intersection.eventObject as any;
-  if (object) {
+function pLeave(intersection: TresPointerEvent) {
+  const object = intersection.eventObject;
+  if (object instanceof THREE.Mesh && Array.isArray(object.material)) {
+    object.material[0].color.set(colorScheme[0]);
     // 添加地块动效
     gsap.to(object.position, {
       z: 0,
@@ -159,7 +159,7 @@ function pLeave(intersection: ThreeEvent<MouseEvent>) {
   }
   tooltip.style.visibility = 'hidden';
 }
-function pointerMove(intersection: ThreeEvent<MouseEvent>) {
+function pointerMove(intersection: TresPointerEvent) {
   tooltip.style.left = `${intersection.clientX}px`;
   tooltip.style.top = `${intersection.clientY}px`;
 }
