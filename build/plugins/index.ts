@@ -4,6 +4,7 @@ import vueJsx from '@vitejs/plugin-vue-jsx';
 import progress from 'vite-plugin-progress';
 import VueDevtools from 'vite-plugin-vue-devtools';
 import unocss from '@unocss/vite';
+import { setupHtmlPlugin } from './html.ts';
 import autoImport from './unpluginAutoImport.ts';
 import icons from './unpluginIcons.ts';
 import components from './unpluginVueComponents.ts';
@@ -13,6 +14,7 @@ import svgIcons from './vitePluginSvgIcons.ts';
 
 export function setupVitePlugins(viteEnv: ImportMetaEnv): (PluginOption | PluginOption[])[] {
   return [
+    setupHtmlPlugin(),
     vue({
       template: {
         compilerOptions: {

@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
-import { fixResizeObserver, setupAssets, setupDayjs, setupLoading } from './plugins';
+import { fixResizeObserver, setupAppVersionNotification, setupAssets, setupDayjs, setupLoading } from './plugins';
 import { setupDirectives } from './directives';
 import { setupStore } from './store';
 import { setupRouter } from './router';
@@ -27,6 +27,8 @@ async function bootstrapApp() {
   await setupRouter(app);
 
   app.mount('#app');
+
+  setupAppVersionNotification();
 
   createApp(GlobalLoading).mount('#globalLoading');
 }

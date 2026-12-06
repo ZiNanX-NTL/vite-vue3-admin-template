@@ -1,3 +1,6 @@
+/** 由构建配置注入，与入口 HTML 的 buildTime 标记一致。 */
+declare const PROJECT_BUILD_TIME: string;
+
 interface Window {
   $loadingBar?: import('naive-ui').LoadingBarProviderInst;
   $dialog?: import('naive-ui').DialogProviderInst;

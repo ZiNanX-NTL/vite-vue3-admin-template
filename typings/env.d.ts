@@ -3,8 +3,10 @@
 declare module 'virtual:svg-icons-register' {}
 
 interface ImportMetaEnv {
-  /** 项目基本地址 */
+  /** 项目基本地址，以 / 结尾，例如 / 或 /admin/ */
   readonly VITE_BASE_URL: string;
+  /** 是否在生产环境检测新版本 */
+  readonly VITE_AUTOMATICALLY_DETECT_UPDATE?: 'Y' | 'N';
   /** 项目名称 */
   readonly VITE_APP_NAME: string;
   /** 项目标题 */
