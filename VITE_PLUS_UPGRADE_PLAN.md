@@ -34,7 +34,7 @@
 | ---- | ------------------------------ | ---------- | ------ | ------------------------ |
 | 01   | 接入 Vite+ lint / fmt          | 高         | 已完成 | 构建遗留问题见执行记录   |
 | 02   | 建立 Vue / TypeScript 类型检查 | 高         | 已完成 | 验证结果见执行记录       |
-| 03   | 接入 Vite+ staged / Git hooks  | 高         | 待选择 | 建议在 01 后完善检查命令 |
+| 03   | 接入 Vite+ staged / Git hooks  | 高         | 已完成 | 验证结果见执行记录       |
 | 04   | 统一依赖版本与可复现安装       | 高         | 待选择 | 可独立开始               |
 | 05   | 统一路径别名与配置组织         | 中         | 已完成 | 验证结果见执行记录       |
 | 06   | 审核旧插件及开发 / 构建兼容性  | 中         | 待选择 | 可独立开始               |
@@ -268,3 +268,30 @@
 - Vite 开发模式中间件验证通过：`@/config/index.ts`、`~/package.json`、`@/plugins/leaflet/leaflet-marker.js` 均解析到预期文件。
 - 开发模式下 `App.vue`、其 SCSS 样式、`useLeaflet.ts` 转换成功；SVG 注册模块和本地 `logo` 图标模块解析、加载成功。
 - 临时验证脚本在检查后删除；未进行编辑器跳转或浏览器页面交互的人工验证。
+
+### 03 / 接入 Vite+ staged / Git hooks
+
+- 状态：已完成。
+- 更新日期：2026-12-06。
+- 参考：`E:\project\soybean-admin` 的 staged、`.vite-hooks/pre-commit`、`.vite-hooks/commit-msg` 和 prepare 脚本。
+
+实际改动：
+
+- 沿用 Soybean 的 `staged: { '*': 'vp check --fix' }`，提交时检查并修复暂存文件。
+- 新增 `.vite-hooks/pre-commit`，内容为 `vp staged`；新增 `.vite-hooks/commit-msg`，保留本项目的 `pnpm soy git-commit-verify`。
+- 新增与 Soybean 相同的 `prepare: vp config --no-agent`，安装生成的调度器位于 `.vite-hooks/_`，本地 `core.hooksPath` 指向该目录。生成目录由其自身的 `.gitignore` 忽略，不提交。
+- `.gitattributes` 明确两份项目 hooks 使用 LF，避免 Windows 换行影响 shell 执行。
+- 新 hooks 验证通过后，移除 `simple-git-hooks` 依赖、package 配置、对应 allowBuilds 项及 `.git/hooks` 中两份旧生成脚本，避免恢复旧逻辑。
+- Vite+ staged 要求 Git >= 2.32 和 Node 22.22.1+ / 24.11+；调整 Node 22 的最低要求。用户授权后，将本机 Git 从 2.18.0 升级到 2.56.1，使用官方安装包并核对 Microsoft winget 清单中的 SHA-256。
+- 与 Soybean 保持一致，暂存检查只运行 `vp check --fix`；Vue ESLint 与完整 Vue 类型检查仍通过独立命令执行，不将它们悄悄加入提交步骤。
+
+验证与限制：
+
+- `vp hooks status` 确认新调度器启用，两份项目 hooks 可见；旧 hooks 不再存在。
+- 通过实际调度器验证暂存文件的格式修复、带空格文件名、未暂存文件保持不变、部分暂存修改保护。
+- 错误代码使 pre-commit 返回失败，暂存内容得到保留；合法提交信息通过，非法信息使 commit-msg 返回失败。
+- 暂存区为空时 `vp staged` 正常退出；测试清理后恢复原暂存区和工作区，没有创建测试提交。
+- `pnpm run typecheck`、`pnpm run build`、`pnpm run fmt:check` 均通过；`pnpm run lint:check` 通过并保留原有 5 条 Vue 警告。
+- 在临时 Git 仓库使用本地链接的 Vite+ 验证首次安装自动执行 prepare，并生成有效调度器；重复执行 `pnpm run prepare` 可恢复调度器，不修改代理指令。
+- pnpm 的无依赖变化安装可能跳过 prepare，因此 README 明确用 `pnpm run prepare` 手动恢复。主项目强制离线重装曾遇到包目录并发替换错误，随后普通离线安装通过；该问题保留供第 04 项核查，不据此声称完整干净安装已验证。
+- 保留原有 Vue 警告和依赖 peer 警告，不扩展本项范围修复。

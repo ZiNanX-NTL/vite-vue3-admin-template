@@ -2,7 +2,8 @@
 
 ## Development
 
-Use Node.js 22.18+ (22.x), 24.11+ (24.x), or 26+, and pnpm 12.25.1.
+Use Node.js 22.22.1+ (22.x), 24.11+ (24.x), or 26+, pnpm 12.25.1,
+and Git 2.32+ for staged-file checks.
 
 ```sh
 pnpm install
@@ -50,7 +51,20 @@ Oxfmt also skips `CHANGELOG.md`. Handwritten declarations are still checked.
 Install the recommended Oxc and ESLint VS Code extensions. Explicit saves apply
 both lint engines' fixes and Oxfmt formatting using the workspace settings.
 CLI checks are verified; actual editor save behavior has not been tested.
-Git hooks belong to a later upgrade item.
+
+Git hooks follow Soybean's setup: `prepare` runs `vp config --no-agent`,
+which installs the dispatcher for the scripts in `.vite-hooks`.
+The pre-commit hook runs `vp staged`, using `'*': 'vp check --fix'` to check
+and fix staged files. The commit-msg hook keeps `pnpm soy git-commit-verify`.
+Vue ESLint checks and `pnpm typecheck` remain separate full-project checks.
+
+Run `pnpm run prepare` to install or refresh the hooks after pulling this change.
+Use `pnpm exec vp hooks status` to inspect the active setup. Project hook
+scripts are tracked; the generated `.vite-hooks/_` dispatcher is ignored.
+Keep both project hook scripts: `prepare` recreates only the dispatcher,
+not `.vite-hooks/pre-commit` or `.vite-hooks/commit-msg`.
+An install with no dependency changes may skip lifecycle scripts; use
+`pnpm run prepare` explicitly when restoring a missing dispatcher.
 
 `tsconfig.json` follows Soybean's configuration and includes TS, TSX, Vue, JS
 and JSX files. `allowJs` keeps JavaScript supported; `checkJs: false` leaves

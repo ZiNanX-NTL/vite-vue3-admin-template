@@ -8,6 +8,9 @@ export default defineConfig(configEnv => {
   const viteEnv = loadEnv(configEnv.mode, process.cwd()) as unknown as ImportMetaEnv;
 
   return {
+    staged: {
+      '*': 'vp check --fix'
+    },
     lint: {
       ...lint,
       ignorePatterns: ['src/plugins/leaflet/**', 'src/assets/js/langs/**']

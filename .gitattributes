@@ -11,3 +11,4 @@
 "*.md"     eol=lf
 "*.yaml"   eol=lf
 "*.yml"    eol=lf
+".vite-hooks/*" text eol=lf
